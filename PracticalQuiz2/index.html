@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>A-Frame Solar System - Final Unified Build</title>
+    <script src="https://aframe.io/releases/1.4.0/aframe.min.js"></script>
+    <script>
+      // This component handles the orbit (parent) and the self-spin (planet)
+      AFRAME.registerComponent('planet-logic', {
+        schema: {
+          orbitDur: {type: 'number', default: 10000},
+          spinDur: {type: 'number', default: 10000}
+        },
+        init: function () {
+          // Setup Orbit (Rotating the parent entity)
+          this.el.parentElement.setAttribute('animation', {
+            property: 'rotation', to: '0 360 0', loop: true, dur: this.data.orbitDur, easing: 'linear'
+          });
+          // Setup Self-Spin (Rotating the planet sphere)
+          this.el.setAttribute('animation', {
+            property: 'rotation', to: '0 360 0', loop: true, dur: this.data.spinDur, easing: 'linear'
+          });
+        }
+      });
+    </script>
+  </head>
+  <body>
+    <a-scene background="color: #000000">
+      
+      <a-assets>
+        <img id="sunTex" src="texture/2k_sun.jpg">
+        <img id="marsTex" src="texture/2k_mars.jpg">
+        <img id="jupiterTex" src="texture/2k_jupiter.jpg">
+        <img id="saturnTex" src="texture/2k_saturn.jpg">
+        <img id="saturnRingTex" src="texture/2k_saturn_ring_alpha.png">
+        <img id="uranusTex" src="texture/2k_uranus.jpg">
+        <img id="neptuneTex" src="texture/2k_neptune.jpg">
+        <img id="stars" src="texture/2k_stars_milky_way.jpg">
+      </a-assets>
+
+      <a-entity light="type: ambient; intensity: 0.1"></a-entity>
+      <a-entity light="type: point; intensity: 2.5; distance: 100" position="0 0 0"></a-entity>
+
+      <a-sky src="#stars"></a-sky>
+
+      <a-sphere id="sun" radius="4" src="#sunTex" material="shader: flat"></a-sphere>
+
+      <a-entity id="orbit-paths">
+        <a-ring color="white" rotation="-90 0 0" radius-inner="16.98" radius-outer="17.02" opacity="0.3"></a-ring>
+        <a-ring color="white" rotation="-90 0 0" radius-inner="24.98" radius-outer="25.02" opacity="0.3"></a-ring>
+        <a-ring color="white" rotation="-90 0 0" radius-inner="34.98" radius-outer="35.02" opacity="0.3"></a-ring>
+        <a-ring color="white" rotation="-90 0 0" radius-inner="44.98" radius-outer="45.02" opacity="0.3"></a-ring>
+        <a-ring color="white" rotation="-90 0 0" radius-inner="54.98" radius-outer="55.02" opacity="0.3"></a-ring>
+      </a-entity>
+
+      <a-entity>
+        <a-sphere src="#marsTex" radius="0.6" position="17 0 0" 
+                  planet-logic="orbitDur: 10000; spinDur: 10000">
+        </a-sphere>
+      </a-entity>
+
+      <a-entity>
+        <a-sphere src="#jupiterTex" radius="3" position="25 0 0" 
+                  planet-logic="orbitDur: 15000; spinDur: 10000">
+        </a-sphere>
+      </a-entity>
+
+      <a-entity>
+        <a-entity position="35 0 0" planet-logic="orbitDur: 18000; spinDur: 10000">
+            <a-sphere src="#saturnTex" radius="2.5"></a-sphere>
+            <a-ring src="#saturnRingTex" radius-inner="3" radius-outer="5" 
+                    rotation="-90 0 0" material="side: double; transparent: true; opacity: 0.9">
+            </a-ring>
+        </a-entity>
+      </a-entity>
+
+      <a-entity>
+        <a-sphere src="#uranusTex" radius="1.5" position="45 0 0" 
+                  planet-logic="orbitDur: 22000; spinDur: 10000">
+        </a-sphere>
+      </a-entity>
+
+      <a-entity>
+        <a-sphere src="#neptuneTex" radius="1.5" position="55 0 0" 
+                  planet-logic="orbitDur: 26000; spinDur: 10000">
+        </a-sphere>
+      </a-entity>
+
+      <a-entity position="0 25 70" rotation="-20 0 0">
+        <a-camera look-controls wasd-controls></a-camera>
+      </a-entity>
+
+    </a-scene>
+  </body>
+</html>
